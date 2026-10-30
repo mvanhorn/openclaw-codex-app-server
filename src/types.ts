@@ -247,6 +247,20 @@ export type TurnTerminalError = {
   httpStatusCode?: number;
 };
 
+export type CodexTurnInputItem =
+  | {
+      type: "text";
+      text: string;
+    }
+  | {
+      type: "image";
+      url: string;
+    }
+  | {
+      type: "localImage";
+      path: string;
+    };
+
 export type TurnResult = {
   threadId: string;
   text?: string;
@@ -327,6 +341,7 @@ export type CallbackAction =
       kind: "resume-thread";
       conversation: ConversationRef;
       threadId: string;
+      threadTitle?: string;
       workspaceDir: string;
       syncTopic?: boolean;
       requestedModel?: string;
